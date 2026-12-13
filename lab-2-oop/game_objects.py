@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
- 
 from interfaces import Attacker, Moveable
  
 class GameObject(ABC):
@@ -8,7 +7,6 @@ class GameObject(ABC):
         self._name = name
         self._x = x
         self._y = y
- 
     def getId(self):
         return self._id
  
@@ -29,27 +27,21 @@ class Unit(GameObject):
     def __init__(self, obj_id, name, x, y, hp):
         super().__init__(obj_id, name, x, y)
         self._hp = hp
- 
     def isAlive(self):
         return self._hp > 0
- 
     def getHp(self):
         return self._hp
- 
     def receiveDamage(self, damage):
         if damage < 0:
             raise ValueError("Урон не может быть отрицательным")
- 
         self._hp = max(0, self._hp - damage)
 
 class Building(GameObject):
     def __init__(self, obj_id, name, x, y, built=False):
         super().__init__(obj_id, name, x, y)
         self._built = built
- 
     def isBuilt(self):
         return self._built
- 
     def build(self):
         self._built = True
         print(f"{self._name}: строительство завершено")
@@ -58,7 +50,6 @@ class Building(GameObject):
 class Archer(Unit, Attacker, Moveable):
     ATTACK_DAMAGE = 18.0
     ATTACK_RANGE = 4
- 
     def get_type(self):
         return "Пиратский лучник"
  
@@ -81,7 +72,6 @@ class Archer(Unit, Attacker, Moveable):
 class Fort(Building, Attacker):
     ATTACK_DAMAGE = 45.0
     ATTACK_RANGE = 9
- 
     def get_type(self):
         return "Пиратская крепость"
  
@@ -102,10 +92,9 @@ class Fort(Building, Attacker):
 class MobileHouse(Building, Moveable):
     def get_type(self):
         return "Пиратский дом на колёсах"
- 
     def move(self, new_x, new_y):
         if not self.isBuilt():
-            print(f"{self.getName()} ещё не построен и не может двигаться!")
+            print(f"{self.getName()} ещё не построен и не может двигатся!")
             return
  
         print(f"{self.getName()} перемещается в ({new_x}, {new_y})")
