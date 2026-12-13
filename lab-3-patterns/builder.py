@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
  
- 
 class Warship:
     def __init__(self):
         self.name = None
@@ -8,7 +7,6 @@ class Warship:
         self.sails = None
         self.cannons = 0
         self.crew = 0
- 
     def show(self):
         print(f"Название: {self.name}")
         print(f"Корпус: {self.hull}")
@@ -48,10 +46,10 @@ class PirateShipBuilder(ShipBuilder):
         self.ship = Warship()
  
     def build_name(self):
-        self.ship.name = "Чёрная жемчужина"
+        self.ship.name = "Чёрная Жемчужина"
  
     def build_hull(self):
-        self.ship.hull = "Укреплённый деревянный корпус"
+        self.ship.hull = "Укреплёный деревянный корпус"
  
     def build_sails(self):
         self.ship.sails = "Чёрные паруса"
@@ -69,7 +67,6 @@ class PirateShipBuilder(ShipBuilder):
 class ShipDirector:
     def __init__(self, builder):
         self.builder = builder
- 
     def construct(self):
         self.builder.build_name()
         self.builder.build_hull()

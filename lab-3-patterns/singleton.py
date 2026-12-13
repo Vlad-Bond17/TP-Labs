@@ -5,7 +5,6 @@ class GameConfig:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance
- 
     def __init__(self):
         if not hasattr(self, "difficulty"):
             self.difficulty = "Средняя"
@@ -14,7 +13,6 @@ class GameConfig:
     @classmethod
     def get_instance(cls):
         return cls()
- 
     def show(self):
         print(f"Сложность: {self.difficulty}")
         print(f"Максимум игроков: {self.max_players}")

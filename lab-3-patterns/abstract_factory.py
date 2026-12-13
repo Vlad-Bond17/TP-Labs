@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
  
- 
 class Ship(ABC):
     @abstractmethod
     def describe(self):
@@ -12,15 +11,14 @@ class Weapon(ABC):
     def use(self):
         pass
  
- 
 class PirateShip(Ship):
     def describe(self):
-        print("Пиратский корабль Чёрная жемчужина")
+        print("Пиратский корабль Чёрная Жемчужина")
  
  
 class PirateCannon(Weapon):
     def use(self):
-        print("Пиратская пушка открывает огонь!")
+        print("Пирасткая пушка открывает огонь!")
  
  
 class RoyalShip(Ship):
@@ -37,7 +35,6 @@ class FleetFactory(ABC):
     @abstractmethod
     def create_ship(self):
         pass
- 
     @abstractmethod
     def create_weapon(self):
         pass
@@ -46,7 +43,6 @@ class FleetFactory(ABC):
 class PirateFleetFactory(FleetFactory):
     def create_ship(self):
         return PirateShip()
- 
     def create_weapon(self):
         return PirateCannon()
  
@@ -63,7 +59,6 @@ class Fleet:
     def __init__(self, factory):
         self.ship = factory.create_ship()
         self.weapon = factory.create_weapon()
- 
     def show(self):
         self.ship.describe()
         self.weapon.use()

@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
  
- 
 class Ship(ABC):
     @abstractmethod
     def sail(self):
@@ -11,7 +10,6 @@ class PirateShip(Ship):
     def sail(self):
         print("Пиратский корабль выходит в море!")
  
- 
 class RoyalShip(Ship):
     def sail(self):
         print("Королевский корабль отправляется в плавание!")
@@ -21,7 +19,6 @@ class Shipyard(ABC):
     @abstractmethod
     def create_ship(self):
         pass
- 
     def launch_ship(self):
         ship = self.create_ship()
         ship.sail()

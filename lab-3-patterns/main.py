@@ -3,7 +3,6 @@ from factory_method import PirateShipyard, RoyalShipyard
 from abstract_factory import PirateFleetFactory, RoyalFleetFactory, Fleet
 from builder import PirateShipBuilder, ShipDirector
  
- 
 def main():
     print("=== ПИРАТЫ КАРИБСКОГО МОРЯ ===")
  
@@ -21,6 +20,7 @@ def main():
     pirate_yard.launch_ship()
     royal_yard.launch_ship()
  
+
     print("\n=== ABSTRACT FACTORY ===")
     pirate_fleet = Fleet(PirateFleetFactory())
     royal_fleet = Fleet(RoyalFleetFactory())
@@ -37,7 +37,6 @@ def main():
  
     ship = director.construct()
     ship.show()
- 
  
 if __name__ == "__main__":
     main()
